@@ -1,0 +1,105 @@
+import { Sponsor } from "../types/sponsor";
+
+export const SPONSORS_DATA: Sponsor[] = [
+  {
+    id: "pertamina-geothermal",
+    name: "Pertamina Geothermal Energy",
+    tier: "titanium",
+    category: "Principal Energy Partner",
+    logo: "/images/competition/icon-gcsc.png",
+    website: "https://www.pge.pertamina.com",
+  },
+  {
+    id: "slb-geosolutions",
+    name: "SLB (Schlumberger)",
+    tier: "titanium",
+    category: "Global Subsurface Technology",
+    logo: "/images/competition/icon-geoleague.png",
+    website: "https://www.slb.com",
+  },
+  {
+    id: "mind-id",
+    name: "MIND ID",
+    tier: "gold",
+    category: "Mining Industry Indonesia",
+    logo: "/images/competition/icon-geopaper.png",
+    website: "https://www.mind.id",
+  },
+  {
+    id: "medco-energi",
+    name: "Medco Energi",
+    tier: "gold",
+    category: "Energy Exploration & Production",
+    logo: "/images/competition/icon-gtalk.png",
+    website: "https://www.medcoenergi.com",
+  },
+  {
+    id: "cgg-geoscience",
+    name: "CGG Geoscience",
+    tier: "silver",
+    category: "Earth Data & Imaging",
+    logo: "/images/competition/icon-geoepic.png",
+    website: "https://www.cgg.com",
+  },
+  {
+    id: "halliburton",
+    name: "Halliburton Energy",
+    tier: "silver",
+    category: "Subsurface Engineering",
+    logo: "/images/competition/icon-gcsc.png",
+    website: "https://www.halliburton.com",
+  },
+  {
+    id: "baker-hughes",
+    name: "Baker Hughes",
+    tier: "silver",
+    category: "Energy Technology",
+    logo: "/images/competition/icon-geoleague.png",
+    website: "https://www.bakerhughes.com",
+  },
+];
+
+export const MEDIA_PARTNERS: Sponsor[] = [
+  {
+    id: "its-media",
+    name: "ITS Media Center",
+    tier: "media",
+    category: "Official Institutional Media",
+    logo: "/logo.png",
+  },
+  {
+    id: "hagi",
+    name: "HAGI (Himpunan Ahli Geofisika Indonesia)",
+    tier: "media",
+    category: "Geophysical Association",
+    logo: "/images/competition/icon-geopaper.png",
+  },
+  {
+    id: "iagi",
+    name: "IAGI (Ikatan Ahli Geologi Indonesia)",
+    tier: "media",
+    category: "Geological Association",
+    logo: "/images/competition/icon-gtalk.png",
+  },
+  {
+    id: "seg-its",
+    name: "SEG ITS Student Chapter",
+    tier: "media",
+    category: "Student Chapter",
+    logo: "/images/competition/icon-gcsc.png",
+  },
+  {
+    id: "spe-its",
+    name: "SPE ITS Student Chapter",
+    tier: "media",
+    category: "Student Chapter",
+    logo: "/images/competition/icon-geoleague.png",
+  },
+  {
+    id: "infolomba",
+    name: "Info Lomba National",
+    tier: "media",
+    category: "Media Partner",
+    logo: "/images/competition/icon-geoepic.png",
+  },
+];

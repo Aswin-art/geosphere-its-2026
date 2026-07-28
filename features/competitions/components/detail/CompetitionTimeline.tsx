@@ -3,85 +3,23 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Competition, CompetitionTimelineStep } from "../../types/competition";
+import { calculateTimelineStatuses } from "../../domain/timeline";
 
 interface CompetitionTimelineProps {
   competition: Competition;
 }
 
-function getStageStatus(stepDateStr: string, idx: number): "completed" | "current" | "upcoming" {
-  const now = new Date();
-
-  const monthMap: Record<string, number> = {
-    january: 0, jan: 0,
-    february: 1, feb: 1,
-    march: 2, mar: 2,
-    april: 3, apr: 3,
-    may: 4,
-    june: 5, jun: 5,
-    july: 6, jul: 6,
-    august: 7, aug: 7,
-    september: 8, sep: 8, sept: 8,
-    october: 9, oct: 9,
-    november: 10, nov: 10,
-    december: 11, dec: 11,
-  };
-
-  const yearMatch = stepDateStr.match(/\d{4}/);
-  const year = yearMatch ? parseInt(yearMatch[0], 10) : 2026;
-
-  if (stepDateStr.includes("-")) {
-    const parts = stepDateStr.split("-").map((s) => s.trim());
-    const endMatch = parts[1].match(/(\d{1,2})\s+([A-Za-z]+)/);
-    const startMatch = parts[0].match(/(\d{1,2})\s+([A-Za-z]+)/);
-
-    if (endMatch && monthMap[endMatch[2].toLowerCase()] !== undefined) {
-      const endDay = parseInt(endMatch[1], 10);
-      const endMonth = monthMap[endMatch[2].toLowerCase()];
-      const end = new Date(year, endMonth, endDay, 23, 59, 59);
-
-      let start: Date;
-      if (startMatch && monthMap[startMatch[2].toLowerCase()] !== undefined) {
-        const startDay = parseInt(startMatch[1], 10);
-        const startMonth = monthMap[startMatch[2].toLowerCase()];
-        start = new Date(year, startMonth, startDay, 0, 0, 0);
-      } else {
-        const startDay = parseInt(parts[0].match(/\d{1,2}/)?.[0] || "1", 10);
-        start = new Date(year, endMonth, startDay, 0, 0, 0);
-      }
-
-      if (now >= start && now <= end) return "current";
-      if (now > end) return "completed";
-      if (now < start) return "upcoming";
-    }
-  } else {
-    const match = stepDateStr.match(/([A-Za-z]+)\s+(\d{1,2})|(\d{1,2})\s+([A-Za-z]+)/);
-    if (match) {
-      const day = parseInt(match[2] || match[3], 10);
-      const monthStr = match[1] || match[4];
-      const month = monthMap[monthStr.toLowerCase()];
-      if (month !== undefined) {
-        const start = new Date(year, month, day, 0, 0, 0);
-        const end = new Date(year, month, day, 23, 59, 59);
-        if (now >= start && now <= end) return "current";
-        if (now > end) return "completed";
-        if (now < start) return "upcoming";
-      }
-    }
-  }
-
-  return idx === 0 ? "current" : "upcoming";
-}
-
 function TimelineItem({
   step,
   idx,
+  status,
   isEven,
 }: {
   step: CompetitionTimelineStep;
   idx: number;
+  status: "completed" | "current" | "upcoming";
   isEven: boolean;
 }) {
-  const status = getStageStatus(step.date, idx);
   const isCurrent = status === "current";
   const isCompleted = status === "completed";
 
@@ -148,6 +86,8 @@ function TimelineItem({
 }
 
 export function CompetitionTimeline({ competition }: CompetitionTimelineProps) {
+  const statuses = calculateTimelineStatuses(competition.timeline);
+
   return (
     <section className="relative z-30 w-full pt-16 pb-28 md:pt-24 md:pb-36 px-6 sm:px-12 bg-[#090604] text-[#FDFBF7] overflow-hidden">
       <motion.div
@@ -187,6 +127,7 @@ export function CompetitionTimeline({ competition }: CompetitionTimelineProps) {
               key={step.title}
               step={step}
               idx={idx}
+              status={statuses[idx]}
               isEven={idx % 2 === 0}
             />
           ))}

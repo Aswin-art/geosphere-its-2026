@@ -92,7 +92,7 @@ export function HeroSection({ startAnimation = true }: { startAnimation?: boolea
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="absolute bottom-[-5%] left-0 w-full h-full z-10 pointer-events-none transform-gpu"
         >
-          <Image src="/images/building.png" alt="Parthenon Temple" fill priority className="object-cover w-full h-full" />
+          <Image src="/images/parthenon-ruins.png" alt="Parthenon Temple" fill priority className="object-cover w-full h-full" />
         </motion.div>
 
         <motion.div

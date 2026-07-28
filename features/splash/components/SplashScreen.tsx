@@ -27,8 +27,7 @@ export function SplashScreen({ onComplete }: { onComplete?: () => void }) {
 
     const assets = [
       { type: "image", src: "/logo.png" },
-      { type: "image", src: "/images/building.png" },
-      { type: "image", src: "/images/parallax.png" },
+      { type: "image", src: "/images/parthenon-ruins.png" },
       { type: "video", src: "/fog-1.webm" },
     ];
 

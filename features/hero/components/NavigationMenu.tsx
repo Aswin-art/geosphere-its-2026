@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { X } from "lucide-react";
+
 import {
   SUB_COMPETITIONS,
   CONTACT_PERSONS,
@@ -36,9 +38,8 @@ export function NavigationMenu({ startAnimation = true }: { startAnimation?: boo
         transition={{ duration: 1.0, delay: 1.4, ease: [0.16, 1, 0.3, 1] }}
         className="fixed left-0 top-1/2 -translate-y-1/2 z-[90] flex flex-col items-center gap-4 px-4 py-5 bg-[#121212] border-r border-t border-b border-white/10 rounded-r-lg shadow-2xl pointer-events-auto"
       >
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        <Link
+          href="/"
           className="group flex items-center justify-center cursor-pointer transition-opacity hover:opacity-80"
           aria-label="Geosphere Logo"
         >
@@ -49,7 +50,7 @@ export function NavigationMenu({ startAnimation = true }: { startAnimation?: boo
             height={30}
             className="object-contain opacity-90 transition-transform duration-300 group-hover:scale-105"
           />
-        </button>
+        </Link>
 
         <div className="w-5 h-[1px] bg-white/15" />
 
@@ -128,11 +129,12 @@ export function NavigationMenu({ startAnimation = true }: { startAnimation?: boo
                 {SUB_COMPETITIONS.map((item, index) => {
                   const isActive = activeCompIndex === index;
                   return (
-                    <a
+                    <Link
                       key={item.id}
                       href={item.href}
                       onMouseEnter={() => setActiveCompIndex(index)}
                       onClick={() => setIsNavOpen(false)}
+                      prefetch
                       className={`group flex items-center gap-5 py-2.5 transition-all duration-300 cursor-pointer ${
                         isActive ? "text-[#FFF5D6]" : "text-[#FDFBF7]/22 hover:text-[#FDFBF7]/60"
                       }`}
@@ -149,7 +151,7 @@ export function NavigationMenu({ startAnimation = true }: { startAnimation?: boo
                       >
                         {item.name}
                       </span>
-                    </a>
+                    </Link>
                   );
                 })}
               </nav>

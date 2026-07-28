@@ -35,10 +35,10 @@ export const SUB_COMPETITIONS = [
   {
     id: "gcsc",
     name: "GCSC",
-    fullName: "Geophysics Competition for Senior High School",
+    fullName: "Geothermal Case Study Competition",
     logo: "/images/competition/icon-gcsc.png",
-    description: "A national geophysical knowledge competition for senior high school students across Indonesia.",
-    href: "#gcsc",
+    description: "A case-based subsurface geothermal exploration & resource evaluation competition simulating real industry workflows.",
+    href: "/competitions/gcsc",
   },
   {
     id: "geoepic",
@@ -46,7 +46,7 @@ export const SUB_COMPETITIONS = [
     fullName: "Geophysical Essay & Innovation Competition",
     logo: "/images/competition/icon-geoepic.png",
     description: "An essay and innovation contest addressing critical energy transition and earth science challenges.",
-    href: "#geoepic",
+    href: "/competitions/geoepic",
   },
   {
     id: "geoleague",
@@ -54,7 +54,7 @@ export const SUB_COMPETITIONS = [
     fullName: "Geophysical Quiz & Smart Competition",
     logo: "/images/competition/icon-geoleague.png",
     description: "A prestigious fast-paced quiz testing speed, accuracy, and deep analytical earth science comprehension.",
-    href: "#geoleague",
+    href: "/competitions/geoleague",
   },
   {
     id: "geopaper",
@@ -62,7 +62,7 @@ export const SUB_COMPETITIONS = [
     fullName: "Scientific Paper & Presentation Contest",
     logo: "/images/competition/icon-geopaper.png",
     description: "A scientific paper competition showcasing undergraduate research and geophysical exploration solutions.",
-    href: "#geopaper",
+    href: "/competitions/geopaper",
   },
   {
     id: "gtalk",
@@ -70,13 +70,13 @@ export const SUB_COMPETITIONS = [
     fullName: "Geosphere Talk & National Seminar",
     logo: "/images/competition/icon-gtalk.png",
     description: "An insightful national talkshow featuring prominent energy industry experts and geophysical academics.",
-    href: "#gtalk",
+    href: "/competitions/gtalk",
   },
 ];
 
 export const CONTACT_PERSONS = [
-  { name: "Faiuzan", phone: "+62 852-1606-0002" },
-  { name: "Fikar", phone: "+62 812-9175-0013" },
+  { name: "Sandy Yusuf M.", phone: "+62 895-4139-77434" },
+  { name: "Intan Tazkiya V.", phone: "+62 813-3334-9059" },
 ];
 
 export const SOCIALS = [
@@ -85,4 +85,4 @@ export const SOCIALS = [
   { label: "LinkedIn", handle: "Geosphere ITS", href: "https://linkedin.com/company/geosphere-its" },
 ];
 
-export const CAMPUS_ADDRESS = "Jl. Raya ITS, Keputih, Kec. Sukolilo, Kota Surabaya, Jawa Timur 60111";
+export const CAMPUS_ADDRESS = "Dept. Teknik Geofisika, Institut Teknologi Sepuluh Nopember (ITS), Sukolilo, Surabaya 60111";

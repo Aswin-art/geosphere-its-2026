@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence, PanInfo } from "motion/react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { COMPETITIONS_DATA } from "../data/competitions-data";
 
+
 export function CompetitionsAccordion() {
-  const [activeId, setActiveId] = useState<string>("ippc");
+  const [activeId, setActiveId] = useState<string>("gcsc");
   const [mobileIndex, setMobileIndex] = useState(0);
 
   const handleDragEnd = (_: any, info: PanInfo) => {
@@ -91,12 +93,13 @@ export function CompetitionsAccordion() {
                   </div>
 
                   <div className="relative z-10 flex items-center justify-end w-full pt-4 border-t border-white/15">
-                    <a
-                      href={`#${comp.id}`}
+                    <Link
+                      href={`/competitions/${comp.id}`}
+                      prefetch={true}
                       className="font-mono text-xs text-[#E6C875] font-normal tracking-wider inline-flex items-center gap-1 hover:underline cursor-pointer"
                     >
                       EXPLORE <ArrowRight className="w-3 h-3" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -226,13 +229,13 @@ export function CompetitionsAccordion() {
 
               <div className="relative z-10 flex items-center justify-end w-full pt-4 border-t border-white/15">
                 {isActive ? (
-                  <a
-                    href={`#${comp.id}`}
+                  <Link
+                    href={`/competitions/${comp.id}`}
                     onClick={(e) => e.stopPropagation()}
                     className="font-mono text-xs text-[#E6C875] font-normal tracking-wider inline-flex items-center gap-1 hover:underline cursor-pointer"
                   >
                     EXPLORE <ArrowRight className="w-3 h-3" />
-                  </a>
+                  </Link>
                 ) : (
                   <span className="font-mono text-xs text-[#FDFBF7]/40 font-normal tracking-wider">
                     CLICK TO EXPAND

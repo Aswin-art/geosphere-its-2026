@@ -28,7 +28,23 @@ export function SplashScreen({ onComplete }: { onComplete?: () => void }) {
     const assets = [
       { type: "image", src: "/logo.png" },
       { type: "image", src: "/images/parthenon-ruins.png" },
-      { type: "video", src: "/fog-1.webm" },
+      { type: "image", src: "/images/stone-bottom.png" },
+      { type: "image", src: "/images/stone-crack-bottom.png" },
+      { type: "image", src: "/images/stone-crack.png" },
+      { type: "image", src: "/images/buried-greek-ruins.png" },
+      { type: "image", src: "/images/cave-rock-transition.png" },
+      { type: "image", src: "/images/cave-timeline-continuation.png" },
+      { type: "image", src: "/images/card-bg-gcsc.png" },
+      { type: "image", src: "/images/card-bg-geoepic.png" },
+      { type: "image", src: "/images/card-bg-geoleague.png" },
+      { type: "image", src: "/images/card-bg-geopaper.png" },
+      { type: "image", src: "/images/card-bg-gtalk.png" },
+      { type: "image", src: "/images/competition/icon-gcsc.png" },
+      { type: "image", src: "/images/competition/icon-geoepic.png" },
+      { type: "image", src: "/images/competition/icon-geoleague.png" },
+      { type: "image", src: "/images/competition/icon-geopaper.png" },
+      { type: "image", src: "/images/competition/icon-gtalk.png" },
+      { type: "video", src: "/videos/fog-1.webm" },
     ];
 
     let loadedCount = 0;
